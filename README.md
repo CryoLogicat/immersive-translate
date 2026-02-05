@@ -110,10 +110,6 @@ immersive-translate/
 
 [MIT License](LICENSE)
 
-## 🙏 致谢
-
-感谢所有为翻译 API 提供服务的公司！
-
 ---
 
 如果觉得有用，请给个 ⭐️
