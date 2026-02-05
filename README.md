@@ -18,9 +18,7 @@
 
 ## 📸 预览
 
-```
-The ICML 2026 Policy (ICML 2026 政策已宣布) for LLM use...
-```
+<img src="assets\example.png" style="zoom:38%;" />
 
 ## 🚀 快速开始
 
@@ -40,7 +38,7 @@ The ICML 2026 Policy (ICML 2026 政策已宣布) for LLM use...
 
 1. 点击浏览器工具栏中的扩展图标
 2. 填写 API 配置：
-   - **API 端点** - 你的 API 服务地址
+   - **API 端点** - 你的 API 服务地址（需要在后面补全chat/completions）
    - **API Key** - 你的 API 密钥
    - **模型** - 要使用的模型名称
 3. 保存设置
@@ -59,9 +57,6 @@ The ICML 2026 Policy (ICML 2026 政策已宣布) for LLM use...
 |--------|----------|
 | OpenAI | `https://api.openai.com/v1/chat/completions` |
 | DeepSeek | `https://api.deepseek.com/v1/chat/completions` |
-| Moonshot (Kimi) | `https://api.moonshot.cn/v1/chat/completions` |
-| 百川 | `https://api.baichuan-ai.com/v1/chat/completions` |
-| 零一万物 (Yi) | `https://api.lingyiwanwu.com/v1/chat/completions` |
 
 ## 📁 项目结构
 
@@ -100,6 +95,7 @@ immersive-translate/
 ## 🔐 隐私政策
 
 本扩展：
+
 - ❌ 不收集任何用户数据
 - ❌ 不进行用户追踪
 - ❌ 不发送数据到第三方服务器（除用户配置的翻译 API）
