@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Development files
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build files
+dist/
+build/
+
+# Screenshots
+screenshots/
+
+# Documentation (keep in repo but ignore generated docs)
+SUBMISSION-REPORT.md
+EDGE-STORE.md
+STORE-LISTING.md

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Generate Icons</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    canvas {
+      border: 1px solid #ccc;
+      margin: 10px;
+      vertical-align: top;
+    }
+    button {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <h1>Immersive Translate - Icon Generator</h1>
+  <p>Click the button to generate and download icons. Right-click each canvas to save as PNG.</p>
+  <button onclick="generateIcons()">Generate Icons</button>
+
+  <div>
+    <h3>16x16</h3>
+    <canvas id="icon16" width="16" height="16"></canvas>
+
+    <h3>48x48</h3>
+    <canvas id="icon48" width="48" height="48"></canvas>
+
+    <h3>128x128</h3>
+    <canvas id="icon128" width="128" height="128"></canvas>
+  </div>
+
+  <script>
+    function generateIcons() {
+      generateIcon('icon16', 16);
+      generateIcon('icon48', 48);
+      generateIcon('icon128', 128);
+    }
+
+    function generateIcon(canvasId, size) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+
+      // Background gradient
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#667eea');
+      gradient.addColorStop(1, '#764ba2');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+
+      // Draw globe/grid icon
+      ctx.strokeStyle = 'white';
+      ctx.lineWidth = Math.max(1, size / 32);
+      ctx.fillStyle = 'white';
+
+      const padding = size * 0.2;
+      const centerX = size / 2;
+      const centerY = size / 2;
+      const radius = (size / 2) - padding;
+
+      // Draw circle
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Draw latitude lines
+      for (let i = 1; i <= 2; i++) {
+        ctx.beginPath();
+        const y = centerY - radius + (radius * 2 * i / 3);
+        ctx.ellipse(centerX, y, radius * 0.9, radius * 0.25, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Draw longitude lines
+      ctx.beginPath();
+      ctx.ellipse(centerX, centerY, radius * 0.35, radius, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(centerX, centerY - radius);
+      ctx.lineTo(centerX, centerY + radius);
+      ctx.stroke();
+
+      // Draw language symbol (A/文)
+      const fontSize = Math.floor(size * 0.35);
+      ctx.font = `bold ${fontSize}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('文', centerX, centerY);
+
+      // Add glow effect
+      ctx.shadowColor = 'rgba(255, 255, 255, 0.3)';
+      ctx.shadowBlur = size / 8;
+    }
+
+    // Auto-generate on load
+    window.onload = generateIcons;
+  </script>
+</body>
+</html>

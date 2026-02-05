@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Immersive Translate 设置</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌐 Immersive Translate</h1>
+      <p class="subtitle">配置您的翻译API</p>
+    </header>
+
+    <form id="settingsForm">
+      <div class="form-group">
+        <label for="presetApi">快速选择 API 提供商</label>
+        <select id="presetApi">
+          <option value="">-- 自定义 --</option>
+          <option value="openai">OpenAI (官方)</option>
+          <option value="deepseek">DeepSeek</option>
+          <option value="moonshot">Moonshot (Kimi)</option>
+          <option value="baichuan">百川</option>
+          <option value="yi">零一万物 (Yi)</option>
+          <option value="custom">自定义其他</option>
+        </select>
+        <small>选择一个预设可自动填充配置</small>
+      </div>
+
+      <div class="form-group">
+        <label for="apiEndpoint">API 端点</label>
+        <input
+          type="url"
+          id="apiEndpoint"
+          name="apiEndpoint"
+          placeholder="https://api.openai.com/v1/chat/completions"
+          required
+        >
+        <small>支持 OpenAI 兼容的 API 端点</small>
+      </div>
+
+      <div class="form-group">
+        <label for="apiKey">API Key</label>
+        <input
+          type="password"
+          id="apiKey"
+          name="apiKey"
+          placeholder="sk-..."
+          required
+        >
+        <small>您的 API 密钥将被安全存储</small>
+      </div>
+
+      <div class="form-group">
+        <label for="apiModel">模型</label>
+        <input
+          type="text"
+          id="apiModel"
+          name="apiModel"
+          placeholder="gpt-3.5-turbo"
+          value="gpt-3.5-turbo"
+          required
+        >
+        <small>指定使用的翻译模型</small>
+      </div>
+
+      <div class="form-group">
+        <label for="apiTemplate">请求模板 (JSON)</label>
+        <textarea
+          id="apiTemplate"
+          name="apiTemplate"
+          rows="10"
+          placeholder='{"model": "{model}", "messages": [...]}'
+          required
+        ></textarea>
+        <small>
+          可用占位符: <code>{text}</code> (选中文本), <code>{api_key}</code> (API密钥), <code>{model}</code> (模型名称)
+        </small>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">保存设置</button>
+        <button type="button" class="btn btn-secondary" id="resetBtn">重置默认</button>
+      </div>
+    </form>
+
+    <div class="info">
+      <h3>使用说明</h3>
+      <ol>
+        <li>配置您的翻译 API 信息</li>
+        <li>点击"保存设置"</li>
+        <li>在网页中选中任意文本</li>
+        <li>右键点击选择"翻译选中文本"</li>
+        <li>翻译结果将显示在选中文本旁边</li>
+      </ol>
+
+      <h3>支持的 API</h3>
+      <ul>
+        <li>OpenAI API (GPT-3.5, GPT-4)</li>
+        <li>Azure OpenAI</li>
+        <li>其他 OpenAI 兼容的 API</li>
+      </ul>
+    </div>
+
+    <div id="notification" class="notification hidden"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

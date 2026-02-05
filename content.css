@@ -1,0 +1,82 @@
+/* Immersive Translation Inline Styles */
+
+/* Wrapper for original + translation */
+.immersive-wrapper {
+  display: inline;
+  position: relative;
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+  border-radius: 4px;
+  padding: 2px 4px;
+  transition: background 0.2s;
+}
+
+.immersive-wrapper:hover {
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+}
+
+/* Original text */
+.immersive-original {
+  color: inherit;
+}
+
+/* Translation text */
+.immersive-translated {
+  color: #764ba2;
+  font-weight: 500;
+  margin-left: 6px;
+  padding-left: 8px;
+  border-left: 2px solid #667eea;
+}
+
+/* Error state */
+.immersive-translated.error {
+  color: #ff5252;
+  border-left-color: #ff5252;
+  background: rgba(255, 82, 82, 0.1);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+/* Close button */
+.immersive-close-btn {
+  display: none;
+  position: absolute;
+  right: -20px;
+  top: -8px;
+  background: #ff5252;
+  color: white;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 16px;
+  font-size: 14px;
+  cursor: pointer;
+  z-index: 1;
+  transition: all 0.2s;
+}
+
+.immersive-wrapper:hover .immersive-close-btn {
+  display: inline-block;
+}
+
+.immersive-close-btn:hover {
+  background: #ff1744;
+  transform: scale(1.1);
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .immersive-wrapper {
+    background: linear-gradient(90deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+  }
+
+  .immersive-wrapper:hover {
+    background: linear-gradient(90deg, rgba(102, 126, 234, 0.3) 0%, rgba(118, 75, 162, 0.3) 100%);
+  }
+
+  .immersive-translated {
+    color: #a78bfa;
+    border-left-color: #818cf8;
+  }
+}
